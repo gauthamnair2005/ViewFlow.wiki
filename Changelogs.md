@@ -2,6 +2,100 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.2] - 2025-12-02
+
+### Security
+- **Fixed DOM-based XSS Vulnerability**:
+  - Patched `static/player.js` to prevent potential DOM text reinterpretation as HTML by normalizing video URLs before assignment.
+- **Fixed Open Redirect Vulnerabilities**:
+  - Removed unsafe usage of `request.referrer` in `views.py` and `test.py` to prevent open redirect attacks.
+  - Replaced redirects with explicit `url_for` routing.
+- **Hardened Configuration**:
+  - Disabled Flask debug mode by default in `test.py` (now controlled via `FLASK_DEBUG` environment variable).
+
+## [0.7.1] - 2025-12-02
+
+### Fixed
+- Fixed security vulnerability #19
+
+## [0.7.0] - 2025-12-01
+
+### Added
+- **Machine Learning Recommendation Engine**
+  - Implemented a content-based filtering algorithm to personalize video feeds.
+  - **Vector-Based Profiling**: Builds weighted user profile vectors based on watch history (Categories, Tags, Channels).
+  - **Dynamic Weighting**:
+    - **Recency Decay**: Recent views are weighted higher (5% decay per step).
+    - **Replay Boosting**: Repeated views increase feature weights logarithmically.
+    - **Short-Term Context**: Immediate last 2 videos get a massive 2.5x weight boost to capture "current mood".
+  - **Similarity Scoring**: Recommendations are generated via dot product similarity between user vectors and video attributes.
+  - **Homepage Sections**:
+    - **For You**: Personalized recommendations for logged-in users; random selection for guests.
+    - **Latest**: Most recent uploads.
+    - **Trending**: Most viewed videos.
+    - **From <Channel>**: Videos from a channel the user watches frequently.
+  - **Up Next**: "Watch" page suggestions are now powered by the ML engine for logged-in users.
+
+### Changed
+- **Homepage Redesign**:
+  - Replaced single "Recommended" list with categorized sections ("For You", "Latest", "Trending", "From Channel").
+  - Sections are dynamically hidden if empty or not applicable (e.g., for new users).
+  - Limited each section to 4 videos for a cleaner layout.
+- **Database Schema**:
+  - Added `category` and `tags` columns to `Video` model.
+  - Added `ViewHistory` model to track user viewing activity with timestamps.
+  - Updated `init_db` to automatically migrate schema for new columns.
+- **Upload Flow**:
+  - Added **Category** dropdown and **Tags** input to the video upload form.
+
+## [0.6.1] - 2025-12-01
+
+### Fixed
+- Fixed player visibility in fullscreen mode.
+
+## [0.6.0] - 2025-12-01
+
+### Added
+- **Asynchronous Comments System**
+  - Implemented `Comment` model with user and video relationships.
+  - Added API endpoints for adding and deleting comments (`/video/<id>/comment`, `/comment/<id>/delete`).
+  - Updated `watch.html` to display comments section with user avatars and timestamps.
+  - Integrated `async_actions.js` to handle comment submission and deletion without page reloads.
+  - Comments update dynamically in the UI upon submission.
+
+## [0.5.4] - 2025-12-01
+
+### Changed
+- Replaced all UI emojis with SVG icons for better visual consistency and scalability.
+  - Player controls (Play, Pause, Mute, Volume, Theatre, Fullscreen, Replay).
+  - Theme toggle (Sun/Moon).
+  - Interaction buttons (Like, Dislike).
+  - Added Bell icon to Subscribe button.
+  - Video thumbnail placeholders.
+
+## [0.5.3] - 2025-12-01
+
+### Fixed
+- Fixed asynchronous actions (like, dislike, subscribe) causing page reloads.
+- Fixed issue where `form.action` was shadowed by input named "action", breaking AJAX requests.
+- Improved AJAX detection in backend to support `ajax=1` query parameter.
+- Updated `base.html` to reference the correct `async_actions.js` script.
+
+## [0.5.2] - 2025-12-01
+
+### Fixed
+- Fixed video player timer logic to correctly display hours for long videos (e.g. 1:30:21 instead of 30:21).
+
+## [0.5.1] - 2025-12-01
+
+### Changed
+- Increased maximum video upload size limit to 16GB (from 2GB).
+
+## [0.5.0] - 2025-12-01
+
+### Fixed
+- Fixed issue with search causing error.
+
 ## [0.4.2] - 2025-11-30
 
 ### Changed
