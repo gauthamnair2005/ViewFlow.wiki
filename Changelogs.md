@@ -1,3 +1,58 @@
+## [0.9.1] - 2025-12-03
+
+### Added
+- **Custom Thumbnail Upload**
+  - Added option to upload a custom thumbnail image directly during the video upload process.
+  - Backend logic updated to prioritize user-uploaded thumbnails over auto-generated ones.
+- **Confirmation Modals**
+  - Implemented custom, theme-aware confirmation dialogs for critical actions (Delete Video, Toggle Visibility).
+  - Replaced native browser alerts with a styled modal in `base.html`.
+
+### Security
+- **Fixed DOM-based XSS Vulnerability**:
+  - Patched `static/player.js` to sanitize video URLs using `getSafeVideoUrl` before assignment to the player.
+  - Resolved CodeQL alert for "DOM text reinterpreted as HTML".
+- **Fixed Information Exposure**:
+  - Patched `test.py` to prevent leaking internal exception details in the heatmap API.
+  - Generic error messages are now returned to the client, with detailed logging on the server.
+
+### Fixed
+- **Video Deletion Logic**
+  - Fixed database error when deleting videos by explicitly removing related records (Reactions, ViewHistory, Comments) first.
+  - Added error logging for deletion failures.
+
+## [0.9.0] - 2025-12-03
+
+### Added
+- **Analytics Dashboard**
+  - Integrated analytics into the user profile page (visible only to the owner).
+  - **Charts**: Visual representation of Views and New Subscribers over the last 30 days using Chart.js.
+  - **Stats**: Summary cards for Total Views, Total Subscribers, and Total Videos.
+  - **Top Videos**: List of top 5 performing videos with detailed stats.
+- **Advanced Video Management**
+  - **Edit Video**: Added functionality to edit video title, description, category, tags, and thumbnail.
+  - **Visibility Toggle**: Quick toggle button (Public/Private) directly on the watch and profile pages.
+  - **Background Uploads**: Video processing (transcoding, thumbnail generation) now happens in the background.
+  - **Upload Progress**: Added a visual indicator (pulsing badge) on the profile icon for ongoing uploads.
+- **Player Enhancements**
+  - **"Most Replayed" Heatmap**: Added a YouTube-style heatmap graph overlay on the seek bar to show popular segments.
+  - **Seek Preview Frames**: Hovering over the seek bar now displays a preview thumbnail of that specific time.
+  - **Resolution Switching**: Support for multiple video resolutions (720p, 480p, 360p) with a quality selector in the player.
+  - **Markdown Descriptions**: Video descriptions now support Markdown formatting (bold, italics, links, lists).
+- **Database & Backend**
+  - Added `heatmap` and `preview_images` columns to `Video` model.
+  - Added `status` column to track upload processing state (`processing`, `ready`, `failed`).
+  - Implemented background thread for video processing using `threading`.
+  - Added API endpoints for heatmap data and upload status.
+
+### Changed
+- **Profile Page**:
+  - Introduced tabbed interface ("Videos" and "Analytics") for channel owners.
+  - Improved layout of video management controls (Edit, Delete, Visibility) to be side-by-side.
+- **Video Player**:
+  - Updated seek bar tooltip to be positioned above the bar with a pointed arrow.
+  - Heatmap visualization changed from bars to a smooth line graph with filled area.
+
 ## [0.8.3] - 2025-12-03
 
 ### Added
