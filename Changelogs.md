@@ -1,3 +1,13 @@
+## [1.0.1] - 2025-12-04
+
+### Fixed
+- Security hardening and CodeQL fixes: captions handling and safe DOM updates in static/player.js.
+
+## [1.0.0] - 2025-12-04
+
+### Release
+- Bumped version to 1.0.0; includes the security fixes and improvements from 0.9.x.
+
 ## [0.9.2] - 2025-12-04
 
 ### Security
